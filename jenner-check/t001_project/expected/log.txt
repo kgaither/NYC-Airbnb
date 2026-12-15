@@ -1,0 +1,329 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* STA402: Final Project
+5             Author: Karen Gaither
+6             Purpose: This project looks at the incomes in each neighborhood
+7          	 	    of Manhattan to determine if it has an effect on the
+8          	        prices of Airbnbs in those neighborhoods.
+9          */
+10
+11
+12         * Output to an rtf file;
+13         ods rtf file = "proj_output.rtf"
+14         	style = journal bodytitle;
+15
+16         * Full Airbnb data;
+17         data listings;
+18         	infile datalines dsd;
+19         	input id name :$55. host_id host_name :$35. borough :$20. neighborhood :$25.
+20         		latitude longitude room_type :$16. price min_nights reviews last_review :$10.
+21         		monthly_reviews host_listings availability;
+22         datalines4;
+110        ;;;;
+111        run;
+
+NOTE: The data set WORK.LISTINGS has 87 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112        proc print data=listings (obs=10);
+113        run;
+
+NOTE: There were 10 observations read from the data set WORK.LISTINGS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114
+115        * Drops Airbnb listings outside Manhattan and only keeps
+116           relevant variables;
+117        data listings_manhat;
+118        	set listings;
+119        	if borough ne "Manhattan" then delete;
+120        	keep name borough neighborhood room_type price;
+121        run;
+
+NOTE: There were 87 observations read from the data set WORK.LISTINGS.
+NOTE: The data set WORK.LISTINGS_MANHAT has 75 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+122        proc print data=listings_manhat (obs=10);
+123        run;
+
+NOTE: There were 10 observations read from the data set WORK.LISTINGS_MANHAT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125        * Median income in Manhattan neighborhoods data;
+126        data income;
+127        	infile datalines dsd;
+128        	input neighborhood :$30. income;
+129        datalines4;
+156        ;;;;
+157        run;
+
+NOTE: The data set WORK.INCOME has 26 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158        proc print data=income (obs=10);
+159        run;
+
+NOTE: There were 10 observations read from the data set WORK.INCOME.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160
+161        * Percentage of people on food stamps in each Manhattan neighborhood;
+162        data foodstamps;
+163        	infile datalines dsd;
+164        	input neighborhood :$30. stamps_rate;
+165        datalines4;
+192        ;;;;
+193        run;
+
+NOTE: The data set WORK.FOODSTAMPS has 26 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+194
+195        * Merges the datasets using an inner join so it only keeps
+196           neighborhoods that are in both;
+197        proc sql;
+198        create table airbnb_half as
+199        	select listings_manhat.name, listings_manhat.neighborhood,
+200        			listings_manhat.price, listings_manhat.room_type, income.income
+201        	from listings_manhat, income
+202        	where listings_manhat.neighborhood = income.neighborhood;
+NOTE: Table WORK.AIRBNB_HALF created, with 75 rows and 5 columns.
+203        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+204
+205        * Uses another inner join to merge the food stamps data;
+206        proc sql;
+207        create table airbnb as
+208        	select airbnb_half.name, airbnb_half.neighborhood, airbnb_half.price,
+209        		   airbnb_half.room_type, airbnb_half.income, foodstamps.stamps_rate
+210        	from airbnb_half, foodstamps
+211        	where airbnb_half.neighborhood = foodstamps.neighborhood;
+NOTE: Table WORK.AIRBNB created, with 75 rows and 6 columns.
+212        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+213        proc print data=airbnb (obs=10);
+214        run;
+
+NOTE: There were 10 observations read from the data set WORK.AIRBNB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+215
+216        * Scatter plots of price vs. income of the different room types;
+217        proc sgplot data=airbnb;
+218        	scatter x=income y=price;
+219        	where room_type = "Private room";
+220        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.11 seconds
+      
+
+221        proc sgplot data=airbnb;
+222        	scatter x=income y=price;
+223        	where room_type = "Shared room";
+224        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+225        proc sgplot data=airbnb;
+226        	scatter x=income y=price;
+227        	where room_type = "Entire home/apt";
+228        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+229
+230        * Looks at the mean price in each neighborhood;
+231        proc means data=airbnb;
+232        	class neighborhood;
+233        	var price;
+234        	types neighborhood;
+235        	output out=avg_prices mean=avg_price min=min_price max=max_price;
+236        run;
+NOTE: The data set WORK.AVG_PRICES has 25 observations and 6 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+237
+238        * Merges the average prices data with the income data to see
+239           the values side by side;
+240        data averages;
+241        	merge avg_prices income foodstamps;
+242        	by neighborhood;
+243        	drop _type_ _freq_;
+244        run;
+WARNING: Multiple lengths were specified for the BY variable neighborhood by input data sets. This may cause unexpected results.
+
+NOTE: There were 25 observations read from the data set WORK.AVG_PRICES.
+NOTE: There were 26 observations read from the data set WORK.INCOME.
+NOTE: There were 26 observations read from the data set WORK.FOODSTAMPS.
+NOTE: The data set WORK.AVERAGES has 26 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+245
+246        proc sort data=averages;
+247        	by avg_price;
+248        run;
+NOTE: There were 26 observations read from the data set WORK.AVERAGES.
+NOTE: The data set WORK.AVERAGES has 26 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+249        proc print data=averages;
+250        run;
+
+NOTE: There were 26 observations read from the data set WORK.AVERAGES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+251
+252
+253        * Linear model with room type and income;
+254        proc glm data=airbnb plots(maxpoints=20000)=diagnostics;
+255        	class room_type;
+256        	model price = room_type income / solution;
+257        	output out=resid p=yhat r=residual;
+258        run;
+259        quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+260
+261        * "Residuals vs. Fitted Values Plot";
+262        proc sgplot data = resid;
+263        	scatter x=yhat y=residual;
+264        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+265
+266        * Log transformation to deal with nonconstant variance;
+267        data airbnb;
+268        	set airbnb;
+269        	log_price = log(price);
+270        run;
+
+NOTE: There were 75 observations read from the data set WORK.AIRBNB.
+NOTE: The data set WORK.AIRBNB has 75 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+271
+272        * Fitted model with the log transformation of price;
+273        proc glm data = airbnb plots(maxpoints=20000)=diagnostics;
+274        	class room_type;
+275        	model log_price = room_type income / solution;
+276        	output out = logresid p=yhat r=residual;
+277        run;
+278        quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+279
+280        * Residuals plot with log transformation;
+281        proc sgplot data = logresid;
+282        	scatter x=yhat y=residual;
+283        run;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+284
+285
+286        * Scatterplot of food stamps rate vs. Airbnb price;
+287        proc sgplot data=airbnb;
+288        	scatter x=price y=stamps_rate;
+289        run;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+290
+291         * Tests if the food stamps rate is a significant predictor of price;
+292        proc glm data=airbnb;
+293        	model price = stamps_rate / solution;
+294        run;
+295        quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+296
+297
+298
+299        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_09fff1a41b3f4c6a98877de24a61fe8e/proj_output.rtf.
+300
+301
+302
+303
+304
+305
+306
+307

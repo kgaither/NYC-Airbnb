@@ -1,0 +1,319 @@
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     1
+
+
+             Obs       id       name                                                host_id    host_name
+
+               1        2539    Clean & quiet apt home by the park                     2787    John
+               2        3831    Cozy Entire Floor of Brownstone                        4869    LisaRoxanne
+               3        5121    BlissArtsSpace!                                        7356    Garon
+               4        5803    Lovely Room 1, Garden, Best Area, Legal rental         9744    Laurie
+               5        7322    Chelsea Perfect                                       18946    Doti
+               6       15396    Sunny & Spacious Chelsea Apartment                    60278    Petra
+               7      502132    Beautiful Downtown Manhattan Share                    48599    Anastasia
+               8        5238    Cute & Cozy Lower East Side 1 bdrm                     7549    Ben
+               9       61492    Exclusive Room with Private Bath in  LES             297769    Tunji
+              10    11544648    Sofa bed for FEMALE only on the Lower East Side    60915621    Lynn
+
+
+             Obs    borough      neighborhood          latitude    longitude    room_type          price
+
+               1    Brooklyn     Kensington             40.6475     -73.9724    Private room        149
+               2    Brooklyn     Clinton Hill           40.6851     -73.9598    Entire home/apt      89
+               3    Brooklyn     Bedford-Stuyvesant     40.6869     -73.9560    Private room         60
+               4    Brooklyn     South Slope            40.6683     -73.9878    Private room         89
+               5    Manhattan    Chelsea                40.7419     -73.9950    Private room        140
+               6    Manhattan    Chelsea                40.7462     -73.9953    Entire home/apt     375
+               7    Manhattan    Chelsea                40.7394     -74.0001    Shared room          50
+               8    Manhattan    Chinatown              40.7134     -73.9904    Entire home/apt     150
+               9    Manhattan    Chinatown              40.7145     -73.9908    Private room        120
+              10    Manhattan    Chinatown              40.7156     -73.9921    Shared room          70
+
+                     min_                last_         monthly_      host_
+             Obs    nights    reviews    review         reviews    listings    availability
+
+               1        1         9      10/19/2018      0.21          6            365
+               2        1       270      7/5/2019        4.64          1            194
+               3       45        49      10/5/2017       0.40          1              0
+               4        4       167      6/24/2019       1.34          3            314
+               5        1       260      7/1/2019        2.12          1             12
+               6      180         5      11/3/2018       0.12          1            180
+               7        1        61      5/7/2017        0.71          2              0
+               8        1       160      6/9/2019        1.33          4            188
+               9        4       171      6/23/2019       1.80          2            353
+              10        1        88      6/29/2019       5.44          1             55
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     2
+
+    Obs    name                                                borough      neighborhood    room_type          price
+
+      1    Chelsea Perfect                                     Manhattan    Chelsea         Private room        140
+      2    Sunny & Spacious Chelsea Apartment                  Manhattan    Chelsea         Entire home/apt     375
+      3    Beautiful Downtown Manhattan Share                  Manhattan    Chelsea         Shared room          50
+      4    Cute & Cozy Lower East Side 1 bdrm                  Manhattan    Chinatown       Entire home/apt     150
+      5    Exclusive Room with Private Bath in  LES            Manhattan    Chinatown       Private room        120
+      6    Sofa bed for FEMALE only on the Lower East Side     Manhattan    Chinatown       Shared room          70
+      7    Entire Apt: Spacious Studio/Loft by central park    Manhattan    East Harlem     Entire home/apt      80
+      8    Private Bdrm/Bathrm. New! Elevator!                 Manhattan    East Harlem     Private room         69
+      9    Comfortable Cozy Space in El Barrio                 Manhattan    East Harlem     Shared room          65
+     10    Modern 1 BR / NYC / EAST VILLAGE                    Manhattan    East Village    Entire home/apt     180
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     3
+
+                                          Obs    neighborhood          income
+
+                                            1    Battery Park          164700
+                                            2    Chelsea                98100
+                                            3    Chinatown              36900
+                                            4    East Harlem            37500
+                                            5    East Village           61700
+                                            6    Financial District    124300
+                                            7    Flatiron District     129500
+                                            8    Gramercy              100400
+                                            9    Greenwich Village     120700
+                                           10    Harlem                 46900
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     4
+
+                                                                                                                 stamps_
+Obs    name                                                neighborhood    price    room_type          income      rate
+
+  1    Chelsea Perfect                                     Chelsea          140     Private room        98100       8.7
+  2    Sunny & Spacious Chelsea Apartment                  Chelsea          375     Entire home/apt     98100       8.7
+  3    Beautiful Downtown Manhattan Share                  Chelsea           50     Shared room         98100       8.7
+  4    Cute & Cozy Lower East Side 1 bdrm                  Chinatown        150     Entire home/apt     36900      27.8
+  5    Exclusive Room with Private Bath in  LES            Chinatown        120     Private room        36900      27.8
+  6    Sofa bed for FEMALE only on the Lower East Side     Chinatown         70     Shared room         36900      27.8
+  7    Entire Apt: Spacious Studio/Loft by central park    East Harlem       80     Entire home/apt     37500      31.2
+  8    Private Bdrm/Bathrm. New! Elevator!                 East Harlem       69     Private room        37500      31.2
+  9    Comfortable Cozy Space in El Barrio                 East Harlem       65     Shared room         37500      31.2
+ 10    Modern 1 BR / NYC / EAST VILLAGE                    East Village     180     Entire home/apt     61700      16.5
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     5
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : price
+
+                                        N
+         neighborhood                 Obs     N            Mean         Std Dev         Minimum         Maximum
+         ------------------------------------------------------------------------------------------------------
+         Chelsea                        3     3     188.3333333     167.8044497      50.0000000     375.0000000
+
+         Chinatown                      3     3     113.3333333      40.4145188      70.0000000     150.0000000
+
+         East Harlem                    3     3      71.3333333       7.7674535      65.0000000      80.0000000
+
+         East Village                   3     3      92.6666667      77.9829041      30.0000000     180.0000000
+
+         Financial District             3     3     432.3333333     493.9031619     101.0000000    1000.0000000
+
+         Flatiron District              3     3     246.6666667      76.5397500     160.0000000     305.0000000
+
+         Gramercy                       3     3     176.6666667     193.4123402      65.0000000     400.0000000
+
+         Greenwich Village              3     3     127.0000000      87.6755382      56.0000000     225.0000000
+
+         Harlem                         3     3     116.3333333      58.3123772      49.0000000     150.0000000
+
+         Inwood                         3     3      69.3333333      36.1985267      29.0000000      99.0000000
+
+         Little Italy                   3     3      86.0000000      42.5793377      58.0000000     135.0000000
+
+         Lower East Side                3     3     145.0000000     126.1942946      40.0000000     285.0000000
+
+         Marble Hill                    3     3      57.6666667      26.3881286      40.0000000      88.0000000
+
+         Midtown                        3     3     138.3333333      76.5397500      80.0000000     225.0000000
+
+         Morningside Heights            3     3      86.3333333      46.3177432      35.0000000     125.0000000
+
+         Murray Hill                    3     3     148.3333333      45.3688586     115.0000000     200.0000000
+
+         NoHo                           3     3     193.0000000      55.3805020     130.0000000     234.0000000
+
+         Roosevelt Island               3     3     105.0000000      54.0832691      45.0000000     150.0000000
+
+         SoHo                           3     3     171.6666667      28.4312035     140.0000000     195.0000000
+
+         Stuyvesant Town                3     3     265.0000000     293.0716636      56.0000000     600.0000000
+
+         Tribeca                        3     3     378.3333333     197.8846465     150.0000000     500.0000000
+
+         Upper East Side                3     3     180.0000000      81.8535277      90.0000000     250.0000000
+
+         Upper West Side                3     3      96.6666667      33.2315112      76.0000000     135.0000000
+
+         Washington Heights             3     3     138.3333333      98.2768199      65.0000000     250.0000000
+
+         West Village                   3     3     208.6666667     123.7147256     120.0000000     350.0000000
+         ------------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     6
+
+                                                       avg_     min_     max_              stamps_
+                      Obs    neighborhood             price    price    price    income      rate
+
+                        1    Battery Park              .          .         .    164700       1.4
+                        2    Marble Hill             57.667      40        88     36300      40.4
+                        3    Inwood                  69.333      29        99     48900      35.0
+                        4    East Harlem             71.333      65        80     37500      31.2
+                        5    Little Italy            86.000      58       135     85500      16.8
+                        6    Morningside Heights     86.333      35       125     82300       8.6
+                        7    East Village            92.667      30       180     61700      16.5
+                        8    Upper West Side         96.667      76       135    119500       7.2
+                        9    Roosevelt Island       105.000      45       150     92900      11.7
+                       10    Chinatown              113.333      70       150     36900      27.8
+                       11    Harlem                 116.333      49       150     46900      22.5
+                       12    Greenwich Village      127.000      56       225    120700       2.3
+                       13    Midtown                138.333      80       225    126800       9.6
+                       14    Washington Heights     138.333      65       250     44900      35.2
+                       15    Lower East Side        145.000      40       285     44900      32.7
+                       16    Murray Hill            148.333     115       200    121200       1.6
+                       17    SoHo                   171.667     140       195    121400       3.8
+                       18    Gramercy               176.667      65       400    100400       4.6
+                       19    Upper East Side        180.000      90       250    130300       3.3
+                       20    Chelsea                188.333      50       375     98100       8.7
+                       21    NoHo                   193.000     130       234    138900       2.4
+                       22    West Village           208.667     120       350    124200       3.2
+                       23    Flatiron District      246.667     160       305    129500       4.3
+                       24    Stuyvesant Town        265.000      56       600     96200       1.0
+                       25    Tribeca                378.333     150       500    193900       3.6
+                       26    Financial District     432.333     101      1000    124300       2.6
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     7
+
+                                                   The GLM Procedure
+                                                Class Level Information                   
+
+                             Class        Levels  Values                                  
+                             ---------  --------  ----------------------------------------
+                             room_type         3  Entire home/apt Private room Shared room
+
+                                         Number of Observations Read        75
+                                         Number of Observations Used        75
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     8
+
+                                                   The GLM Procedure
+                                               Dependent Variable: price                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   3   361984.902   120661.634      6.60    0.0005
+                        Error                  71  1298030.645    18282.122                    
+                        Corrected Total        74  1660015.547                                 
+
+                                       R-Square  Coeff Var  Root MSE  price Mean
+                                       --------  ---------  --------  ----------
+                                       0.218061   83.82950  135.2114    161.2933
+
+                           Source           DF    Type I SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           room_type         2  128894.0196   64447.0098      3.53    0.0347
+                           income            1  233090.8822  233090.8822     12.75    0.0006
+
+                           Source           DF  Type III SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           room_type         2  101492.8049   50746.4025      2.78    0.0691
+                           income            1  233090.8822  233090.8822     12.75    0.0006
+
+                                                                    Standard                    
+                       Parameter                       Estimate        Error   t Value  Pr > |t|
+                       -------------------------  -------------  -----------  --------  --------
+                       Intercept                   3.06344035 B  45.49492188      0.07    0.9465
+                       room_type Entire home/apt  73.01544623 B  38.93366886      1.88    0.0649
+                       room_type Private room     -4.89104119 B  40.08556735     -0.12    0.9032
+                       room_type Shared room       0.00000000 B            .         .         .
+                       income                      0.00139194     0.00038983      3.57    0.0006
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026     9
+
+                                                   The GLM Procedure
+                                                Class Level Information                   
+
+                             Class        Levels  Values                                  
+                             ---------  --------  ----------------------------------------
+                             room_type         3  Entire home/apt Private room Shared room
+
+                                         Number of Observations Read        75
+                                         Number of Observations Used        75
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026    10
+
+                                                   The GLM Procedure
+                                             Dependent Variable: log_price                     
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   3  17.55405401   5.85135134     19.51    <.0001
+                        Error                  71  21.28904889   0.29984576                    
+                        Corrected Total        74  38.84310290                                 
+
+                                     R-Square  Coeff Var  Root MSE  log_price Mean
+                                     --------  ---------  --------  --------------
+                                     0.451922   11.40081  0.547582        4.803006
+
+                            Source           DF   Type I SS  Mean Square   F Value    Pr > F
+                            ---------  --------  ----------  -----------  --------  --------
+                            room_type         2  9.96788034   4.98394017     16.62    <.0001
+                            income            1  7.58617367   7.58617367     25.30    <.0001
+
+                           Source           DF  Type III SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           room_type         2   8.26587075   4.13293537     13.78    <.0001
+                           income            1   7.58617367   7.58617367     25.30    <.0001
+
+                                                                    Standard                    
+                        Parameter                       Estimate       Error   t Value  Pr > |t|
+                        -------------------------  -------------  ----------  --------  --------
+                        Intercept                  3.630152037 B  0.18424622     19.70    <.0001
+                        room_type Entire home/apt  0.810324596 B  0.15767433      5.14    <.0001
+                        room_type Private room     0.325813420 B  0.16233931      2.01    0.0486
+                        room_type Shared room      0.000000000 B           .         .         .
+                        income                     0.000007941    0.00000158      5.03    <.0001
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026    11
+
+                                                   The GLM Procedure
+
+                                         Number of Observations Read        75
+                                         Number of Observations Used        75
+
+                                                   The Jenner System              09:15 Tuesday, December 15, 2026    12
+
+                                                   The GLM Procedure
+                                               Dependent Variable: price                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1   187950.454   187950.454      9.32    0.0032
+                        Error                  73  1472065.092    20165.275                    
+                        Corrected Total        74  1660015.547                                 
+
+                                       R-Square  Coeff Var  Root MSE  price Mean
+                                       --------  ---------  --------  ----------
+                                       0.113222   88.04114  142.0045    161.2933
+
+                          Source             DF    Type I SS  Mean Square   F Value    Pr > F
+                          -----------  --------  -----------  -----------  --------  --------
+                          stamps_rate         1  187950.4543  187950.4543      9.32    0.0032
+
+                          Source             DF  Type III SS  Mean Square   F Value    Pr > F
+                          -----------  --------  -----------  -----------  --------  --------
+                          stamps_rate         1  187950.4543  187950.4543      9.32    0.0032
+
+                                                            Standard                    
+                               Parameter       Estimate        Error   t Value  Pr > |t|
+                               -----------  -----------  -----------  --------  --------
+                               Intercept    214.7079279  23.97879359      8.95    <.0001
+                               stamps_rate   -3.9672159   1.29946989     -3.05    0.0032
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_project",
+  "source_file": "Project.sas",
+  "source_blob_sha": "6232c0bfc2038d1b9f4d2e96328696aded2071b7",
+  "source_commit": "2dba2911f2940401e9f3d1fceda27d57937c0a14",
+  "notes": "Full Project.sas (Airbnb price vs. Manhattan neighborhood income, PROC SQL joins, PROC MEANS, PROC GLM, SGPLOT). The three infile steps read inline datalines instead of M:\\STA402 files: 87 listing rows sampled from AB_NYC_2019.csv, the neighborhood income values from manhattan_incomes.xlsx and foodstamp_rates.csv as in the repo; the ODS RTF path is relative. All analysis steps are unchanged."
+}
